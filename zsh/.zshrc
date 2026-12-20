@@ -15,17 +15,19 @@ export EDITOR=$(which vim)
 
 ### history
 export HISTFILE=${HOME}/.zsh_history
-if [[ -f ${HOME}/.zsh_history ]] ; then
-    touch ${HOME}/.zsh_history
-fi
-export HISTSIZE=1000
+export HISTSIZE=100000
 export SAVEHIST=100000
 setopt hist_ignore_dups
 setopt EXTENDED_HISTORY
 function hist-all { history -E 1 }
 
 ### alias ###
-alias ls='ls -GF'
+# GNU ls (Linux) は --color、BSD ls (mac) は -G で色付け
+if ls --color=auto / > /dev/null 2>&1; then
+    alias ls='ls -F --color=auto'
+else
+    alias ls='ls -GF'
+fi
 alias ll='ls -l'
 alias la='ls -a'
 alias l='ls'
