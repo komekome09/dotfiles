@@ -18,3 +18,6 @@
     ff = false
 [pull]
     ff = only
+# マシン固有の設定 (dotfiles 管理外)。上の設定を上書きできるよう最後に置く
+[include]
+	path = ~/.gitconfig.local

@@ -67,3 +67,8 @@ augroup BinaryXXD
   autocmd BufWritePost * if &binary | silent %!xxd -g 1
   autocmd BufWritePost * set nomod | endif
 augroup END
+
+"#### マシン固有の設定 (dotfiles 管理外) ####
+if filereadable(expand('~/.vimrc.local'))
+    source ~/.vimrc.local
+endif

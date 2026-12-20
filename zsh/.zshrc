@@ -97,3 +97,6 @@ case $(uname) in
         fi
         ;;
 esac
+
+### マシン固有の設定 (dotfiles 管理外)
+[[ -f "$HOME/.zshrc.local" ]] && . "$HOME/.zshrc.local"

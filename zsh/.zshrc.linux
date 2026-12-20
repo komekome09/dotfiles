@@ -1,1 +1,2 @@
-export PATH="$PATH:$HOME/.config/rofi"
+# Linux 共通の設定 (WSL でも読まれる)
+# 特定のマシンだけの設定は ~/.zshrc.local に書く
