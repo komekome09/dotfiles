@@ -1,10 +1,10 @@
 [core]
 	editor = vim
 	autocrlf = input
+	excludesfile = ~/.gitignore
 [user]
 	name = komekome09
 	email = fanmaskome@gmail.com
-	editor = vim
 [alias]
 	co = checkout
 	br = branch
