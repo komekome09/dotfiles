@@ -17,11 +17,6 @@ set wrapscan " if search is end of line, continue the search on the top
 "#### basic setting ####
 set nocompatible " not vi compatible
 set autoindent " if return, next line's indent is same as above line
-if !isdirectory(expand('$HOME/.vimbak'))
-    call mkdir(expand("$HOME/.vimbak" ))
-endif
-set backupdir=$HOME/.vimbak " directory of backup file
-set directory=$HOME/.vimbak " directory of .swp file
 set number " line number
 set noswapfile " not make a swap file
 set viminfo= " not make a .viminfo file
@@ -35,16 +30,17 @@ nnoremap j gj
 nnoremap k gk
 nnoremap gj j
 nnoremap gk k
-inoremap <A-h> <Nop>
 inoremap <A-j> <Down>
 inoremap <A-k> <Up>
 inoremap <A-h> <Left>
 inoremap <A-l> <Right>
 "## QuickFix ##
-nnoremap [q :cprevious<CR> " 前へ
-nnoremap ]q :cnext<CR> " 次へ
-nnoremap [Q :<C-u>cfirst<CR> " 最初へ
-nnoremap ]Q :<C-u>clast<CR> " 最後へ
+" 前へ / 次へ / 最初へ / 最後へ
+" (map の行末に " コメントを書くとマッピング本体に含まれてしまうので別行に書く)
+nnoremap [q :cprevious<CR>
+nnoremap ]q :cnext<CR>
+nnoremap [Q :<C-u>cfirst<CR>
+nnoremap ]Q :<C-u>clast<CR>
 
 "#### character code ####
 set encoding=utf-8 
