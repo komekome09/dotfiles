@@ -52,16 +52,11 @@ function exists_cmd() {
 }
 
 ### tmux ###
-# tmux is already started?
-if type tmux > /dev/null; then
-    if [[ -z "$TMUX" && ! -z "$PS1" ]]; then
-            tmux attach;
-
-            # if not detach
-            if [ $? ]; then
-                    tmux;
-            fi
-    fi
+if (( $+commands[tmux] )) && [[ -z "$TMUX" && -n "$PS1" ]]; then
+    # 既存セッションにアタッチ、なければ新規作成
+    tmux attach || tmux new-session
+    # SSH経由のときは、デタッチ（またはtmux終了）でシェルごと抜ける
+    [[ -n "$SSH_CONNECTION" ]] && exit
 fi
 
 ### Added by the Heroku Toolbelt
