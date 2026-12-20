@@ -61,13 +61,10 @@ if (( $+commands[tmux] )) && [[ -z "$TMUX" && -n "$PS1" ]]; then
     [[ -n "$SSH_CONNECTION" ]] && exit
 fi
 
-### Added by the Heroku Toolbelt
-export PATH="/usr/local/heroku/bin:$PATH"
-export PATH=$PATH:/home/komekome09/.local/bin
+### PATH
+export PATH=$PATH:$HOME/.local/bin
 
 type direnv > /dev/null 2>&1 && eval "$(direnv hook zsh)"
-[[ -s $HOME/.pythonz/etc/bashrc ]] && source $HOME/.pythonz/etc/bashrc
-export PATH=$PATH:$HOME/.nodebrew/current/bin
 
 ### show branch info
 autoload -Uz add-zsh-hook
@@ -85,18 +82,15 @@ add-zsh-hook precmd _vcs_precmd # 上の関数をプロンプト表示前に実�
 PROMPT='%(?!%F{green}(*'\''v'\''*)%f!%F{cyan}(*'\'''o\''*%)%f) %{$fg[red]%}%n%{$reset_color%}@%{$fg[green]%}%m %{$fg_no_bold[yellow]%}%~ ${vcs_info_msg_0_} %{$reset_color%}%# '
 export LSCOLORS=gxfxcxdxbxegedabagacad
 
-if ! exists_cmd rustc; then
-    source $HOME/.cargo/env
-fi
-       
+### rust
+[[ -f "$HOME/.cargo/env" ]] && . "$HOME/.cargo/env"
+
 #OS dependent
 case $(uname) in
     Darwin*)
-        echo "Darwin"
         [[ -f "$HOME/.zshrc.darwin" ]] && . "$HOME/.zshrc.darwin"
         ;;
     Linux*)
-        echo "Linux"
         [[ -f "$HOME/.zshrc.linux" ]] && . "$HOME/.zshrc.linux"
         if [[ $(uname -r) == *microsoft* ]]; then
             [[ -f "$HOME/.zshrc.wsl" ]] && . "$HOME/.zshrc.wsl"
