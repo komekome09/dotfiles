@@ -2,10 +2,6 @@
 autoload -U colors
 colors
 
-### zsh completion
-autoload -Uz compinit
-compinit -u
-
 ### zsh mv
 autoload -Uz zmv
 
@@ -100,3 +96,8 @@ esac
 
 ### マシン固有の設定 (dotfiles 管理外)
 [[ -f "$HOME/.zshrc.local" ]] && . "$HOME/.zshrc.local"
+
+### zsh completion
+# OS 別・マシン別の設定で fpath を足した後に初期化する
+autoload -Uz compinit
+compinit -u
