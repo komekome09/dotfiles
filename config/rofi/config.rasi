@@ -1,0 +1,9 @@
+configuration {
+    modi: "window,drun,system:~/.config/rofi/rofi_system.sh";
+    sidebar-mode: true;
+    hide-scrollbar: true;
+    kb-cancel: "Escape,Control+bracketleft";
+    kb-mode-previous: "Alt+u";
+    kb-mode-next: "Alt+i";
+}
+@theme "/usr/share/rofi/themes/Arc-Dark.rasi"

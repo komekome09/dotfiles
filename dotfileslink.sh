@@ -23,6 +23,17 @@ link() {
     echo "link    $dst -> $src"
 }
 
+# コマンドが入っているマシンだけリンクする (sway などは WSL では不要)
+link_if() {
+    local cmd=$1
+    shift
+    if command -v "$cmd" > /dev/null 2>&1; then
+        link "$@"
+    else
+        echo "skip    $HOME/$2 ($cmd が無い)"
+    fi
+}
+
 link zsh/.zshrc        .zshrc
 link zsh/.zshrc.darwin .zshrc.darwin
 link zsh/.zshrc.linux  .zshrc.linux
@@ -32,3 +43,11 @@ link .vimrc.dein       .vimrc.dein
 link .gitconfig        .gitconfig
 link .gitignore        .gitignore
 link .tmux.conf        .tmux.conf
+
+# デスクトップ (sway) まわり。ディレクトリごとリンクする
+# wayvnc/config はパスワードを含むので管理しない
+link_if sway   config/sway          .config/sway
+link_if waybar config/waybar        .config/waybar
+link_if kitty  config/kitty         .config/kitty
+link_if rofi   config/rofi          .config/rofi
+link_if fcitx5 config/environment.d .config/environment.d
