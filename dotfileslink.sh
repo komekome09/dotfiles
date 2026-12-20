@@ -39,7 +39,6 @@ link zsh/.zshrc.darwin .zshrc.darwin
 link zsh/.zshrc.linux  .zshrc.linux
 link zsh/.zshrc.wsl    .zshrc.wsl
 link .vimrc            .vimrc
-link .vimrc.dein       .vimrc.dein
 link .gitconfig        .gitconfig
 link .gitignore        .gitignore
 link .tmux.conf        .tmux.conf

@@ -22,8 +22,6 @@ set noswapfile " not make a swap file
 set viminfo= " not make a .viminfo file
 set display=lastline " if display size is changed, display character as possible
 
-set runtimepath+=$HOME/.cache/dein/repos/github.com/Shougo/dein.vim
-
 "#### key map ####
 set backspace=start,eol,indent
 nnoremap j gj
@@ -45,10 +43,49 @@ nnoremap ]Q :<C-u>clast<CR>
 "#### character code ####
 set encoding=utf-8 
 
-"#### another setting file ####
-if filereadable(expand('~/.vimrc.dein')) && &runtimepath =~# 'dein.vim' "is file readable and dein.vim installed?
-	source ~/.vimrc.dein
+"#### plugins (vim-plug) ####
+" vim-plug が無ければ取ってきて、プラグインもインストールする
+let s:plug_vim = expand('~/.vim/autoload/plug.vim')
+if empty(glob(s:plug_vim)) && executable('curl')
+    silent execute '!curl -fsLo ' . s:plug_vim . ' --create-dirs https://raw.githubusercontent.com/junegunn/vim-plug/master/plug.vim'
+    autocmd VimEnter * PlugInstall --sync | source $MYVIMRC
 endif
+
+if filereadable(s:plug_vim)
+    call plug#begin('~/.vim/plugged')
+    Plug 'itchyny/lightline.vim'
+    Plug 'thinca/vim-quickrun'
+    Plug 'previm/previm'
+    Plug 'rust-lang/rust.vim'
+    call plug#end() " filetype plugin indent on と syntax enable もここで行われる
+endif
+
+"#### lightline ####
+set laststatus=2
+set t_Co=256
+let g:lightline = {
+	\ 'colorscheme': 'wombat',
+	\ 'component': {
+	\ 	'readonly': '%{&readonly?"":""}',
+	\ },
+	\ 'separator': {'left': '>', 'right': '<'},
+	\ 'subseparator': {'left': '>', 'right': '<'},
+	\ }
+
+"#### vim-quickrun ####
+let g:quickrun_config = {
+	\ "_" : {
+	\ 	"outputter/buffer/split": ":botright",
+	\	"outputter/buffer/close_on_empty": 1
+	\ },
+	\}
+let g:quickrun_config['tex'] = {
+	\ 'command': 'latexmk',
+	\ 'outputter': 'error',
+	\ 'outputter/error/error': 'quickfix',
+	\ 'cmdopt': '-pdfdvi',
+	\ 'exec': ['%c %o %s']
+	\ }
 
 "#### Transparancy ####
 highlight Normal ctermbg=none
@@ -61,11 +98,10 @@ highlight EndOfBuffer ctermbg=none
 augroup BinaryXXD
   autocmd!
   autocmd BufReadPre  *.bin let &binary =1
-  autocmd BufReadPost * if &binary | silent %!xxd -g 1
-  autocmd BufReadPost * set ft=xxd | endif
-  autocmd BufWritePre * if &binary | %!xxd -r | endif
-  autocmd BufWritePost * if &binary | silent %!xxd -g 1
-  autocmd BufWritePost * set nomod | endif
+  " :%! の後ろの | はシェルに渡ってしまうので execute で包む
+  autocmd BufReadPost  * if &binary | execute 'silent %!xxd -g 1' | set ft=xxd | endif
+  autocmd BufWritePre  * if &binary | execute '%!xxd -r' | endif
+  autocmd BufWritePost * if &binary | execute 'silent %!xxd -g 1' | set nomod | endif
 augroup END
 
 "#### マシン固有の設定 (dotfiles 管理外) ####
